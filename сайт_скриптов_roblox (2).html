@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RScripts Hub</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top, #0f172a, #020617 70%);
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background: rgba(2,6,23,0.7);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #1f2937;
+      padding: 20px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: slideDown 0.6s ease;
+    }
+    header h1 {
+      font-size: 22px;
+      margin: 0;
+      color: #a78bfa;
+      letter-spacing: 0.5px;
+    }
+    header span {
+      color: #9ca3af;
+      font-size: 13px;
+    }
+
+    /* SIDEBAR */
+    nav {
+      background: rgba(2,6,23,0.9);
+      width: 230px;
+      min-height: 100vh;
+      padding: 25px 20px;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-right: 1px solid #1f2937;
+      animation: slideLeft 0.6s ease;
+    }
+    nav h3 {
+      color: #9ca3af;
+      font-size: 12px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      letter-spacing: 1px;
+    }
+    nav button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #e5e7eb;
+      padding: 12px 14px;
+      text-align: left;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 8px;
+      font-size: 14px;
+      position: relative;
+      overflow: hidden;
+      transition: 0.25s;
+    }
+    nav button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, rgba(124,58,237,0.15), transparent);
+      opacity: 0;
+      transition: 0.25s;
+    }
+    nav button:hover::before {
+      opacity: 1;
+    }
+    nav button:hover {
+      color: #c4b5fd;
+      transform: translateX(4px);
+    }
+
+    /* CONTENT */
+    .content {
+      margin-left: 260px;
+      padding: 35px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, #020617, #020617);
+      border: 1px solid #1f2937;
+      border-radius: 14px;
+      padding: 18px;
+      transition: 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      animation: popUp 0.5s ease;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top, rgba(124,58,237,0.15), transparent 60%);
+      opacity: 0;
+      transition: 0.3s;
+    }
+    .card:hover::after {
+      opacity: 1;
+    }
+    .card:hover {
+      transform: translateY(-6px) scale(1.02);
+      border-color: #7c3aed;
+      box-shadow: 0 20px 40px rgba(124,58,237,0.15);
+    }
+    .card h3 {
+      margin: 0 0 10px 0;
+      font-size: 16px;
+      color: #ddd6fe;
+    }
+    .card p {
+      font-size: 13px;
+      color: #9ca3af;
+      margin-bottom: 14px;
+    }
+    .card button {
+      background: linear-gradient(90deg, #7c3aed, #a78bfa);
+      border: none;
+      color: white;
+      padding: 9px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: 0.25s;
+    }
+    .card button:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(124,58,237,0.6);
+    }
+
+    .catalog { display: none; }
+    .catalog.active { display: block; }
+
+    footer {
+      margin-left: 260px;
+      padding: 25px;
+      color: #6b7280;
+      font-size: 12px;
+      animation: fadeIn 1s ease;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    @keyframes slideLeft {
+      from { transform: translateX(-40px); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    @keyframes slideDown {
+      from { transform: translateY(-30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    @keyframes popUp {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>RScripts Hub</h1>
+  <span>Modern Roblox Script Database</span>
+</header>
+
+<nav>
+  <h3>Каталоги</h3>
+  <button onclick="showCatalog('blox')">🍏 Blox Fruits</button>
+  <button onclick="showCatalog('steal')">🧠 Steal a Brainrot</button>
+  <button onclick="showCatalog('nights')">🌙 99 Nights</button>
+</nav>
+
+<div class="content">
+
+  <div id="blox" class="catalog active">
+    <div class="grid">
+      <div class="card">
+        <h3>Blox Fruits – Auto Farm</h3>
+        <p>Автофарм, боссы, прокачка</p>
+        <button onclick="copyScript('print(\"Blox Fruits Script\")')">Copy Script</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="steal" class="catalog">
+    <div class="grid">
+      <div class="card">
+        <h3>Steal a Brainrot – ESP</h3>
+        <p>ESP, подсветка игроков</p>
+        <button onclick="copyScript('print(\"Steal a Brainrot Script\")')">Copy Script</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="nights" class="catalog">
+    <div class="grid">
+      <div class="card">
+        <h3>99 Nights – God Mode</h3>
+        <p>Бессмертие и выживание</p>
+        <button onclick="copyScript('print(\"99 Nights Script\")')">Copy Script</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  © 2026 RScripts-style Hub • Animated UI
+</footer>
+
+<script>
+  function showCatalog(id) {
+    document.querySelectorAll('.catalog').forEach(c => c.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+  }
+  function copyScript(text) {
+    navigator.clipboard.writeText(text);
+    alert('Script copied');
+  }
+</script>
+
+</body>
+</html>
